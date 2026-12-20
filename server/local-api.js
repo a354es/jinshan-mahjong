@@ -74,10 +74,10 @@ var server = http.createServer(function (req, res) {
     if (req.method !== 'POST') { sendJson(res, { ok: false, error: 'Method not allowed' }, 405); return; }
     var chunks = '';
     req.on('data', function (c) { chunks += c; });
-    req.on('end', function () {
+    req.on('end', async function () {
       try {
         var body = JSON.parse(chunks || '{}');
-        sendJson(res, handler.handle(fileStore, body, Date.now()));
+        sendJson(res, await handler.handle(fileStore, body, Date.now()));
       } catch (e) {
         sendJson(res, { ok: false, error: '请求错误：' + (e && e.message || e), reason: 'input' });
       }
