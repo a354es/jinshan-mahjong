@@ -38,7 +38,7 @@ exports.handler = async function (event) {
   }
   try {
     var body = JSON.parse(event.body || '{}');
-    var result = handler.handle(blobStore, body, Date.now());
+    var result = await handler.handle(blobStore, body, Date.now());
     return { statusCode: 200, headers: headers, body: JSON.stringify(result) };
   } catch (e) {
     return {
