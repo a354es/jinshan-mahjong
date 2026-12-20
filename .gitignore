@@ -1,1 +1,9 @@
-# generated
+node_modules/
+server/.rooms/
+_probe.html
+_mprobe.html
+_mhost.html
+_probe*.html
+_*.png
+*.log
+.DS_Store

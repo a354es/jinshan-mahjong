@@ -1,0 +1,31 @@
+# Netlify deployment config for Jinshan Mahjong (mobile, serverless).
+# Deploy: drag this folder into https://app.netlify.com/drop
+# Then enable Netlify Blobs: Site configuration -> Blobs -> Enable (free).
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+  command = "npm install --omit=dev"
+
+# Node runtime for functions
+[build.environment]
+  NODE_VERSION = "20"
+
+# Route the friendly /api/room path to the room function.
+[[redirects]]
+  from = "/api/room"
+  to = "/.netlify/functions/room"
+  status = 200
+  force = true
+
+# Make /m resolve to the mobile entry page.
+[[redirects]]
+  from = "/m"
+  to = "/m.html"
+  status = 200
+
+# Security & caching headers
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"

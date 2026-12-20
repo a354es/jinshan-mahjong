@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>金山麻将 · 手机版</title>
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ 大厅 ============ -->
+    <section id="lobby" class="screen">
+      <div class="lobby-card">
+        <div class="brand">
+          <div class="logo-tile">金</div>
+          <div>
+            <h1>金山麻将</h1>
+            <p>扫码联机 · 本地规则 v0.2</p>
+          </div>
+        </div>
+
+        <div class="nickname-row">
+          <label>你的昵称</label>
+          <input id="nickname" type="text" maxlength="8" placeholder="输入昵称">
+        </div>
+
+        <div class="mode-tabs">
+          <button class="tab active" data-tab="create">创建房间</button>
+          <button class="tab" data-tab="join">加入房间</button>
+        </div>
+
+        <div id="createPane" class="pane">
+          <div class="field">
+            <label>百搭模式</label>
+            <select id="wildMode">
+              <option value="3">3 百搭</option>
+              <option value="4">4 百搭</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>封顶分数</label>
+            <input id="cap" type="number" value="200" min="10" step="10">
+          </div>
+          <button id="createBtn" class="btn-main">创建房间</button>
+        </div>
+
+        <div id="joinPane" class="pane hidden">
+          <div class="field">
+            <label>房间号</label>
+            <input id="roomInput" type="text" maxlength="4" placeholder="4 位房间号" autocomplete="off">
+          </div>
+          <button id="joinBtn" class="btn-main">加入房间</button>
+          <p class="hint">或直接扫描房主分享的二维码</p>
+        </div>
+
+        <label class="sound-row"><input id="soundToggle" type="checkbox" checked> 开启音效</label>
+        <div id="lobbyError" class="err hidden"></div>
+      </div>
+    </section>
+
+    <!-- ============ 房间等待 ============ -->
+    <section id="waiting" class="screen hidden">
+      <div class="wait-card">
+        <h2>房间 <span id="waitRoom" class="room-code">----</span></h2>
+        <p class="hint">把二维码或房间号发给牌友，满 2 人即可开局</p>
+        <div class="qr-wrap">
+          <div id="qrcode"></div>
+        </div>
+        <div class="join-link" id="joinLink">—</div>
+        <button id="copyLink" class="btn-sub">复制邀请链接</button>
+        <div class="seat-list" id="waitSeats"></div>
+        <div class="wait-actions">
+          <button id="startBtn" class="btn-main">开始游戏</button>
+          <button id="leaveBtn" class="btn-ghost">离开房间</button>
+        </div>
+        <div id="waitError" class="err hidden"></div>
+      </div>
+    </section>
+
+    <!-- ============ 牌桌 ============ -->
+    <section id="game" class="screen hidden">
+      <header class="topbar">
+        <span class="tb-item">房间 <b id="tbRoom">----</b></span>
+        <span class="tb-item">牌墙 <b id="tbWall">0</b></span>
+        <span class="tb-item">百搭 <b id="tbWild" class="wild-text">—</b></span>
+        <span class="tb-item"><b id="tbTurn">—</b></span>
+      </header>
+
+      <div class="table" id="table">
+        <div class="opp-row" id="oppRow"></div>
+        <div class="center">
+          <div class="river" id="river">
+            <div class="quad" data-q="top"></div>
+            <div class="quad" data-q="left"></div>
+            <div class="quad" data-q="right"></div>
+            <div class="quad" data-q="bottom"></div>
+          </div>
+        </div>
+        <div class="me-zone">
+          <div class="me-head" id="meHead"></div>
+          <div class="self-melds" id="selfMelds"></div>
+        </div>
+      </div>
+
+      <div class="action-dock">
+        <div class="status" id="status"></div>
+        <div class="actions" id="actions"></div>
+      </div>
+
+      <div class="hand-wrap">
+        <div class="hand" id="hand"></div>
+      </div>
+
+      <div class="log-strip" id="log"></div>
+    </section>
+
+    <!-- ============ 结算 ============ -->
+    <section id="result" class="screen hidden">
+      <div class="result-card">
+        <div class="result-banner" id="resultBanner">胡牌</div>
+        <div id="resultBody"></div>
+        <div class="wait-actions">
+          <button id="againBtn" class="btn-main">再来一局</button>
+          <button id="resultLeave" class="btn-ghost">离开</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 提示气泡 -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="src/mj.js"></script>
+  <script src="src/sound.js"></script>
+  <script src="src/mobile.js"></script>
+</body>
+</html>

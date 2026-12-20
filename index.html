@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>金山麻将 · 本地规则版</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ============ 开局设置 ============ -->
+    <section id="setup" class="panel setup-panel">
+      <div class="setup-head">
+        <div class="logo-tile">金</div>
+        <div>
+          <h1>金山麻将</h1>
+          <p class="muted">本地规则版 · 四人同屏轮流 · 规则基准 v0.2</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label>百搭模式</label>
+          <select id="wildMode">
+            <option value="3">3 百搭（翻出牌的另三张）</option>
+            <option value="4">4 百搭（下一张牌）</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>封顶分数</label>
+          <input id="cap" type="number" value="200" min="10" step="10">
+        </div>
+        <div class="form-row">
+          <label>随机种子（可选）</label>
+          <input id="seed" type="number" placeholder="留空则随机">
+        </div>
+      </div>
+      <div class="setup-foot">
+        <label class="sound-toggle">
+          <input id="soundToggle" type="checkbox" checked> 开启音效
+        </label>
+        <button id="startBtn" class="primary">开 始 游 戏</button>
+      </div>
+      <div class="note">
+        <strong>操作说明：</strong>同屏轮流，切换玩家时自动遮挡手牌。本玩法只允许自摸或杠开，没有放冲；未胡三家不互结。
+      </div>
+    </section>
+
+    <!-- ============ 牌桌 ============ -->
+    <section id="game" class="game hidden">
+      <div class="table" id="table">
+        <div class="seat seat-left" id="seatLeft"></div>
+        <div class="seat seat-top" id="seatTop"></div>
+        <div class="seat seat-right" id="seatRight"></div>
+
+        <div class="center-area">
+          <div class="board-info" id="boardInfo"></div>
+          <div class="river" id="river">
+            <div class="river-quad" data-quad="top"></div>
+            <div class="river-quad" data-quad="right"></div>
+            <div class="river-quad" data-quad="bottom"></div>
+            <div class="river-quad" data-quad="left"></div>
+          </div>
+        </div>
+
+        <div class="seat seat-bottom" id="seatBottom"></div>
+      </div>
+
+      <div class="bench">
+        <div class="hand-head">
+          <span class="hand-title" id="handTitle">手牌</span>
+          <span class="hand-hint">点击选牌，再点「打出」</span>
+        </div>
+        <div class="hand" id="hand"></div>
+      </div>
+
+      <div class="control-bar">
+        <div class="status" id="status"></div>
+        <div class="actions" id="actions"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="log" id="log"></div>
+        <button id="restartBtn" class="ghost">重新开局</button>
+      </div>
+    </section>
+
+    <!-- ============ 交接遮挡 ============ -->
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <div class="overlay-seat" id="overlaySeat">—</div>
+        <h2 id="overlayTitle">交接设备</h2>
+        <p id="overlayText"></p>
+        <button id="overlayBtn" class="primary">我是该玩家，继续</button>
+      </div>
+    </div>
+
+    <!-- ============ 结算弹窗 ============ -->
+    <div id="resultModal" class="overlay hidden">
+      <div class="result-card">
+        <div class="result-banner" id="resultBanner">胡牌</div>
+        <div id="resultBody"></div>
+        <button id="resultClose" class="primary">本局结束 · 返回</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/mj.js"></script>
+  <script src="src/sound.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
