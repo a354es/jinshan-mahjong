@@ -18,7 +18,9 @@ function store() {
 
 var blobStore = {
   get: function (code) { return store().get(code, { type: 'json' }); },
-  set: function (code, room) { return store().set(code, room); },
+  // Blobs.set expects a string/ArrayBuffer; passing an object serializes to
+  // "[object Object]". Stringify explicitly so get(type:'json') can parse it.
+  set: function (code, room) { return store().set(code, JSON.stringify(room)); },
   del: function (code) { return store().delete(code); }
 };
 
