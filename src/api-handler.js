@@ -12,7 +12,7 @@ var core = require('./room-core.js');
 function ok(obj) { return Object.assign({ ok: true }, obj || {}); }
 function fail(msg, reason) { return { ok: false, error: msg, reason: reason || 'retry' }; }
 
-function handle(store, body, now) {
+async function handle(store, body, now) {
   now = now || core.nowMs();
   var op = body && body.op;
   if (!op) return fail('缺少操作', 'input');
@@ -23,7 +23,7 @@ function handle(store, body, now) {
 
   if (op === 'create') {
     var created = core.createRoom(body, now);
-    store.set(created.room.code, created.room);
+    await store.set(created.room.code, created.room);
     return ok({
       room: created.room.code,
       seat: created.seat,
@@ -36,16 +36,16 @@ function handle(store, body, now) {
 
   var code = String(body.code || '').toUpperCase();
   if (!code) return fail('缺少房号', 'input');
-  var room = store.get(code);
+  var room = await store.get(code);
   if (!room) return fail('房间不存在或已过期', 'gone');
-  if (core.isExpired(room, now)) { store.del(code); return fail('房间已过期', 'gone'); }
+  if (core.isExpired(room, now)) { await store.del(code); return fail('房间已过期', 'gone'); }
 
   // Poll must refresh presence even when nothing changed.
   if (op === 'join') {
     var joined = core.joinRoom(room, body, now);
     if (!joined) return fail('房间已满', 'input');
     room.updatedAt = now;
-    store.set(code, room);
+    await store.set(code, room);
     return ok({
       room: code,
       seat: joined.seat,
@@ -67,7 +67,7 @@ function handle(store, body, now) {
     var changed = room.revision !== Number(body.revision);
     if (changed) {
       room.updatedAt = now;
-      store.set(code, room);
+      await store.set(code, room);
     }
     return ok({
       same: !changed,
@@ -85,7 +85,7 @@ function handle(store, body, now) {
     var res = core.startGame(room, body, now);
     if (!res.ok) return fail(res.msg, 'input');
     room.updatedAt = now;
-    store.set(code, room);
+    await store.set(code, room);
     return ok({ room: code, revision: room.revision, now: now, game: core.viewFor(room, seat, now) });
   }
 
@@ -94,7 +94,7 @@ function handle(store, body, now) {
     var r = core.act(room, seat, action, now);
     if (!r.ok) return fail(r.msg, 'input');
     room.updatedAt = now;
-    store.set(code, room);
+    await store.set(code, room);
     return ok({ room: code, revision: room.revision, now: now, game: core.viewFor(room, seat, now) });
   }
 
@@ -102,7 +102,7 @@ function handle(store, body, now) {
     room.players[seat] = null;
     core.bump(room);
     room.updatedAt = now;
-    store.set(code, room);
+    await store.set(code, room);
     return ok({ room: code, left: true });
   }
 
